@@ -28,7 +28,7 @@ import {EllipsePointMarker} from "scichart/Charting/Visuals/PointMarkers/Ellipse
 import {Thickness} from "scichart/Core/Thickness";
 import {
     AnnotationDragDeltaEventArgs
-} from "../../../../../../../../scichart.dev/Web/src/SciChart/lib/Charting/Visuals/Annotations/AnnotationDragDeltaEventArgs";
+} from "sciChart/Charting/Visuals/Annotations/AnnotationDragDeltaEventArgs";
 
 const divElementId = "chart";
 

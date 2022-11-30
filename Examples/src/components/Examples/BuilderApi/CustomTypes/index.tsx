@@ -23,14 +23,14 @@ import { NumberRange } from "scichart/Core/NumberRange";
 import {appTheme} from "../../theme";
 import {
     EAnnotationType
-} from "../../../../../../../scichart.dev/Web/src/SciChart/lib/Charting/Visuals/Annotations/IAnnotation";
+} from "scichart/Charting/Visuals/Annotations/IAnnotation";
 import {
     ECoordinateMode
-} from "../../../../../../../scichart.dev/Web/src/SciChart/lib/Charting/Visuals/Annotations/AnnotationBase";
+} from "scichart/Charting/Visuals/Annotations/AnnotationBase";
 import {
     EHorizontalAnchorPoint,
     EVerticalAnchorPoint
-} from "../../../../../../../scichart.dev/Web/src/SciChart/lib/types/AnchorPoint";
+} from "scichart/types/AnchorPoint";
 
 const divElementId = "chart";
 

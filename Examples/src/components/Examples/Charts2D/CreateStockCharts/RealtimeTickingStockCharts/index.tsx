@@ -31,6 +31,7 @@ const drawExample = async () => {
     const startViewportRange = new Date();
     startViewportRange.setMinutes(endDate.getMinutes() - 100);
     endDate.setMinutes(endDate.getMinutes() + 10);
+    sciChartOverview.overviewSciChartSurface.zoomExtents();
     controls.setXRange(startViewportRange, endDate);
 
     // Susbscribe to price updates from the exchange

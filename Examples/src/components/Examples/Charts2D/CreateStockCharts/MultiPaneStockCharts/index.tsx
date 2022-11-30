@@ -44,7 +44,7 @@ import {OhlcSeriesInfo} from "scichart/Charting/Model/ChartData/OhlcSeriesInfo";
 import {RolloverLegendSvgAnnotation} from "scichart/Charting/Visuals/Annotations/RolloverLegendSvgAnnotation";
 import {
     SciChartOverview
-} from "../../../../../../../../scichart.dev/Web/src/SciChart/lib/Charting/Visuals/SciChartOverview";
+} from "scichart/Charting/Visuals/SciChartOverview";
 
 const divElementId1 = "cc_chart_3_1";
 const divElementId2 = "cc_chart_3_2";
@@ -98,7 +98,7 @@ const drawExample = async () => {
 
     // CHART 1
     const drawPriceChart = async () => {
-        const { wasmContext, sciChartSurface } = await SciChartSurface.createSingle(divElementId1, {
+        const { wasmContext, sciChartSurface } = await SciChartSurface.create(divElementId1, {
             theme: appTheme.SciChartJsTheme
         });
 
@@ -208,7 +208,7 @@ const drawExample = async () => {
 
     // CHART 2 - MACD
     const drawMacdChart = async () => {
-        const { wasmContext, sciChartSurface } = await SciChartSurface.createSingle(divElementId2, {
+        const { wasmContext, sciChartSurface } = await SciChartSurface.create(divElementId2, {
             theme: appTheme.SciChartJsTheme
         });
 
@@ -281,7 +281,7 @@ const drawExample = async () => {
 
     // CHART 3 - RSI
     const drawRsiChart = async () => {
-        const { wasmContext, sciChartSurface } = await SciChartSurface.createSingle(divElementId3, {
+        const { wasmContext, sciChartSurface } = await SciChartSurface.create(divElementId3, {
             theme: appTheme.SciChartJsTheme
         });
 
@@ -342,7 +342,7 @@ const drawExample = async () => {
     // DRAW OVERVIEW
     // Must be done after main chart creation
     const mainPriceChart = res[0].sciChartSurface;
-    // const overview =  await SciChartOverview.create(mainPriceChart, divOverviewId);
+    const overview =  await SciChartOverview.create(mainPriceChart, divOverviewId);
 
     // SYNCHRONIZE VISIBLE RANGES
     chart1XAxis.visibleRangeChanged.subscribe(data1 => {
@@ -358,7 +358,7 @@ const drawExample = async () => {
         chart2XAxis.visibleRange = data1.visibleRange;
     });
 
-    return { res, };//overview };
+    return { res, overview };
 };
 
 /**
@@ -423,16 +423,16 @@ class MacdHistogramPaletteProvider implements IStrokePaletteProvider, IFillPalet
 export default function MultiPaneStockCharts() {
     React.useEffect(() => {
         let allCharts: TWebAssemblyChart[];
-        // let sciChartOverview: SciChartOverview;
+        let sciChartOverview: SciChartOverview;
         (async () => {
-            const { res } = await drawExample();
+            const { res, overview } = await drawExample();
             allCharts = res;
-            // sciChartOverview = overview;
+            sciChartOverview = overview;
         })();
         // Delete sciChartSurface on unmount component to prevent memory leak
         return () => {
             allCharts.forEach(el => el?.sciChartSurface?.delete());
-            // sciChartOverview?.delete();
+            sciChartOverview?.delete();
         };
     }, []);
 
