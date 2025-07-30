@@ -26,7 +26,7 @@ export default function ChartComponent() {
     }
 
     return (
-        <div>
+        <div className={commonClasses.ChartWrapper}>
             <header style={{
                 width: "100%",
                 position: "absolute",
@@ -46,6 +46,7 @@ export default function ChartComponent() {
             </header>
 
             <SciChartReact
+                style={{width: "100%", height: "100%" }}
                 initChart={(rootElementId: string | HTMLDivElement) =>
                     drawExample(rootElementId)
                 }

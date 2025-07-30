@@ -18,6 +18,11 @@ import {
     LineArrowAnnotation,
     EArrowHeadPosition,
     DataLabelProvider,
+    CentralAxesLayoutManager,
+    EInnerAxisPlacementCoordinateMode,
+    EAxisAlignment,
+    FastColumnRenderableSeries,
+    Thickness,
 } from "scichart";
 import { appTheme } from "../../../theme";
 
@@ -171,49 +176,34 @@ export const getChartsInitializationAPI = () => {
     const gauge2 = async (rootElement: string | HTMLDivElement) => {
         const { sciChartSurface, wasmContext } = await SciChartSurface.create(rootElement, {
             theme: appTheme.SciChartJsTheme,
+            padding: new Thickness(5, 50, 5, 70)
         });
-
-        const growByX = new NumberRange(2, 2);
-        const growByY = new NumberRange(0.05, 0.05);
 
         // Create XAxis / YAxis
         const xAxis = new NumericAxis(wasmContext, {
-            // axisTitle: "X Axis",
             isVisible: false,
-            growBy: growByX,
+            growBy: new NumberRange(0, 1),
         });
 
         const yAxis = new NumericAxis(wasmContext, {
-            // axisTitle: "Y Axis",
-            isVisible: false,
-            growBy: growByY,
+            axisAlignment: EAxisAlignment.Left,
+            growBy: new NumberRange(0.05, 0.05),
+            drawMajorBands: false,
+            drawMajorGridLines: false,
+            drawMinorGridLines: false,
+            drawMinorTickLines: false,
+            majorGridLineStyle: { color: appTheme.ForegroundColor },
+            majorTickLineStyle: { color: appTheme.ForegroundColor },
+            overrideOffset: 0
         });
         sciChartSurface.xAxes.add(xAxis);
         sciChartSurface.yAxes.add(yAxis);
-
-        const columnYValues = [50, 70, 80, 90, 100];
-
-        const GRADIENT_COLROS = [
-            appTheme.VividPink,
-            appTheme.VividOrange,
-            appTheme.VividTeal,
-            appTheme.Indigo,
-            appTheme.DarkIndigo,
-        ];
-
-        const rectangleData = columnYValues.map((d, i) => {
-            const width = 10;
-            if (i === 0) {
-                return [0, 0, width, d];
-            }
-            return [0, columnYValues[i - 1], width, d];
-        });
-
-        const xValues = rectangleData.map((d) => d[0]);
-        const yValues = rectangleData.map((d) => d[1]);
-        const x1Values = rectangleData.map((d) => d[2]);
-        const y1Values = rectangleData.map((d) => d[3]);
-
+        // sciChartSurface.layoutManager = new CentralAxesLayoutManager({        
+        //         horizontalAxisPositionCoordinateMode: EInnerAxisPlacementCoordinateMode.DataValue,
+        //         verticalAxisPositionCoordinateMode: EInnerAxisPlacementCoordinateMode.Relative,
+        //         horizontalAxisPosition: 0,
+        //         verticalAxisPosition: 0.4
+        //     });
 
         const rectangleSeries = new FastRectangleRenderableSeries(wasmContext, {
             dataSeries: new XyxyDataSeries(wasmContext, {
@@ -225,7 +215,7 @@ export const getChartsInitializationAPI = () => {
             columnXMode: EColumnMode.StartEnd,
             columnYMode: EColumnYMode.TopBottom,
             stroke: appTheme.ForegroundColor,
-            strokeThickness: 0.5,
+            strokeThickness: 1,
 
             fillLinearGradient: new GradientParams(new Point(0, 0), new Point(0, 1), [
                 { offset: 0, color: appTheme.VividPink },
@@ -236,37 +226,7 @@ export const getChartsInitializationAPI = () => {
             ]),
         });
 
-        const rectangleSeriesOutline = new FastRectangleRenderableSeries(wasmContext, {
-            dataSeries: new XyxyDataSeries(wasmContext, {
-                xValues,
-                yValues,
-                x1Values,
-                y1Values,
-            }),
-            columnXMode: EColumnMode.StartEnd,
-            columnYMode: EColumnYMode.TopBottom,
-            stroke: appTheme.ForegroundColor,
-            strokeThickness: 0.5,
-            fill: appTheme.ForegroundColor + "00",
-        });
-
-        sciChartSurface.renderableSeries.add(rectangleSeries, rectangleSeriesOutline);
-
-        [0, ...columnYValues].forEach((yVal, i) => {
-            const label = new TextAnnotation({
-                x2: 8,
-                x1: -1,
-
-                y1: yVal,
-                y2: yVal,
-                text: yVal.toString(),
-                fontSize: 12,
-                textColor: appTheme.ForegroundColor,
-                horizontalAnchorPoint: EHorizontalAnchorPoint.Right,
-                verticalAnchorPoint: EVerticalAnchorPoint.Center,
-            });
-            sciChartSurface.annotations.add(label);
-        });
+        sciChartSurface.renderableSeries.add(rectangleSeries);
 
         const arrowLine = new LineArrowAnnotation({
             x1: 10,
@@ -395,7 +355,7 @@ export const getChartsInitializationAPI = () => {
             },
         });
 
-        const labels: string[] = ["Low", "Moderate", "Hight"];
+        const labels: string[] = ["Low", "Moderate", "High"];
 
         (rectangleSeries.dataLabelProvider as DataLabelProvider).getText = (state) => {
             // Return custom text for each rectangle
@@ -905,43 +865,13 @@ export const getChartsInitializationAPI = () => {
             sciChartSurface.renderableSeries.add(backgroundRectangle, rectangleSeries, rectangleOutlineSeries);
         };
 
-        const gaugeValues = [0, 3, 4, 7, 8, -9, 4];
-        const gaugeValues1 = [-1, 4, 3, 8, 6, -3, 1];
-        const gaugeValues2 = [4, -4, -3, 6, 3, 9, 1];
-        const gaugeValues3 = [2, -2, -6, 3, 6, 5, 10];
-
+        const gaugeValues = [0, 3, 4, 7, -2, -9, 4];
+ 
         let arrayValue = 0;
-
-        gaugeValues3.forEach((d, i) => {
-            createGauge(d, i);
-        });
 
         setInterval(() => {
             sciChartSurface.renderableSeries.clear();
-
-            if (arrayValue === 0) {
-                gaugeValues.forEach((d, i) => {
-                    createGauge(d, i);
-                });
-            }
-
-            if (arrayValue === 1) {
-                gaugeValues1.forEach((d, i) => {
-                    createGauge(d, i);
-                });
-            }
-
-            if (arrayValue === 2) {
-                gaugeValues2.forEach((d, i) => {
-                    createGauge(d, i);
-                });
-            }
-
-            if (arrayValue === 3) {
-                gaugeValues3.forEach((d, i) => {
-                    createGauge(d, i);
-                });
-            }
+        
 
             arrayValue += 1;
 
