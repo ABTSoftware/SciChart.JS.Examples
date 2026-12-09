@@ -7,7 +7,8 @@ export class DraftError extends Error {
     status = 400;
 }
 
-const isEditable = (name: string) => /^src\/.+\.(?:tsx?|jsx?|css)$/.test(name) && !name.includes("..");
+const isEditable = (name: string) =>
+    /^src\/.+\.(?:tsx?|jsx?|css|vue|svelte)$/.test(name) && !name.endsWith(".d.ts") && !name.includes("..");
 
 /**
  * Applies a visitor's draft to the example project. Only files that already exist in the project and are

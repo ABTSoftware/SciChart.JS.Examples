@@ -38,8 +38,8 @@ const resolveRelative = (from: string, spec: string, names: Set<string>) => {
 };
 
 /** Wraps a compile function so unchanged files reuse their previous output. */
-export const createCompiler = (compile: (file: ProjectFile) => string) => {
-    const cache = new Map<string, { content: string; code: string }>();
+export const createCompiler = <T>(compile: (file: ProjectFile) => T) => {
+    const cache = new Map<string, { content: string; code: T }>();
     return (file: ProjectFile) => {
         const hit = cache.get(file.name);
         if (hit && hit.content === file.content) return hit.code;

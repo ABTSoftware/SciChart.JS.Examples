@@ -9,6 +9,16 @@ import * as JsxRuntime from "react/jsx-runtime";
 import * as SciChart from "scichart";
 import * as Pen2DCacheModule from "scichart/Charting/Drawing/Pen2DCache";
 import * as SciChartReact from "scichart-react";
+import * as Vue from "vue";
+import * as SciChartVue from "scichart-vue";
+import * as Svelte from "svelte";
+import * as SvelteClient from "svelte/internal/client";
+import "svelte/internal/init-operations";
+import "svelte/internal/disclose-version";
+import "svelte/internal/flags/legacy";
+import * as SciChartSvelte from "scichart-svelte";
+import { parse as parseVue, compileScript as compileVueScript, compileStyle as compileVueStyle } from "vue/compiler-sfc";
+import { compile as compileSvelte } from "svelte/compiler";
 import * as FinancialTools from "scichart-financial-tools";
 import * as Rxjs from "rxjs";
 import * as Zustand from "zustand";
@@ -25,6 +35,14 @@ const externals: Record<string, unknown> = {
     "react/jsx-runtime": JsxRuntime,
     scichart: SciChart,
     "scichart-react": SciChartReact,
+    vue: Vue,
+    "scichart-vue": SciChartVue,
+    svelte: Svelte,
+    "svelte/internal/client": SvelteClient,
+    "svelte/internal/init-operations": {},
+    "svelte/internal/disclose-version": {},
+    "svelte/internal/flags/legacy": {},
+    "scichart-svelte": SciChartSvelte,
     "scichart-financial-tools": FinancialTools,
     rxjs: Rxjs,
     zustand: Zustand,
@@ -45,18 +63,41 @@ SciChart.SciChartSurface.configure({ wasmUrl: new URL("scichart.wasm", window.lo
 if (window.location.hostname.includes("scichart.com"))
     SciChart.SciChartSurface.setRuntimeLicenseKey(RUNTIME_LICENSE_KEY);
 
-const compile = createCompiler(
-    (file: ProjectFile) =>
-        transform(file.content, {
-            transforms: ["typescript", "jsx", "imports"],
-            jsxRuntime: "automatic",
-            production: true,
-            filePath: file.name,
-        }).code
-);
+const compileSource = (file: ProjectFile) => {
+    let source = file.content;
+    let css: string | undefined;
+    if (file.name.endsWith(".vue")) {
+        const { descriptor, errors } = parseVue(source, { filename: file.name });
+        if (errors.length) throw errors[0];
+        const id = file.name.replace(/[^\w-]/g, "-");
+        source = compileVueScript(descriptor, { id, inlineTemplate: true, genDefaultAs: "__liveVueComponent" }).content;
+        if (descriptor.styles.some((style) => style.scoped)) {
+            source += `\n__liveVueComponent.__scopeId = "data-v-${id}";`;
+        }
+        source += "\nexport default __liveVueComponent;";
+        css = descriptor.styles.map((style) => {
+            const result = compileVueStyle({ filename: file.name, id, scoped: style.scoped, source: style.content });
+            if (result.errors.length) throw result.errors[0];
+            return result.code;
+        }).join("\n");
+    } else if (file.name.endsWith(".svelte")) {
+        const result = compileSvelte(source, { filename: file.name, generate: "client" });
+        source = result.js.code;
+        css = result.css?.code;
+    }
+    const code = transform(source, {
+        transforms: ["typescript", "jsx", "imports"],
+        jsxRuntime: "automatic",
+        production: true,
+        filePath: file.name,
+    }).code;
+    return { code, css };
+};
+const compile = createCompiler(compileSource);
 
 let currentRun = 0;
 let reactRoot: ReactDOMClient.Root | null = null;
+let frameworkDispose: (() => void) | null = null;
 let styleElement: HTMLStyleElement | null = null;
 
 const lineOf = (error: unknown) => {
@@ -95,8 +136,10 @@ const teardown = (framework: LiveFramework | null) => {
             reactRoot.unmount();
             reactRoot = null;
         }
+        frameworkDispose?.();
+        frameworkDispose = null;
         // The JavaScript project's app.ts registers its own dispose on pagehide.
-        if (framework !== "react") window.dispatchEvent(new Event("pagehide"));
+        if (framework === "javascript") window.dispatchEvent(new Event("pagehide"));
         return true;
     } catch (error) {
         report("teardown", error);
@@ -135,7 +178,7 @@ const run = async (message: Extract<PageMessage, { type: "run" }>) => {
     // and the last working chart stays on screen.
     try {
         for (const file of message.files)
-            if (/^src\/.*\.tsx?$/.test(file.name) && !ENTRY_FILES.has(file.name)) compileOrThrow(file);
+            if (/^src\/.*\.(?:tsx?|vue|svelte)$/.test(file.name) && !ENTRY_FILES.has(file.name)) compileOrThrow(file);
     } catch (error) {
         report("compile", error instanceof CompileError ? error.projectError : error, message.runId);
         return;
@@ -153,7 +196,11 @@ const run = async (message: Extract<PageMessage, { type: "run" }>) => {
 
     const loader = createModuleLoader({
         files: message.files,
-        compile,
+        compile: (file) => {
+            const { code, css } = compile(file);
+            if (css) styleElement!.textContent += css + "\n";
+            return code;
+        },
         externals,
         deepModules,
         onStyle: (file) => (styleElement!.textContent += file.content + "\n"),
@@ -170,7 +217,7 @@ const run = async (message: Extract<PageMessage, { type: "run" }>) => {
             ).default;
             reactRoot = ReactDOMClient.createRoot(container);
             reactRoot.render(React.createElement(App));
-        } else {
+        } else if (message.framework === "javascript") {
             const html = message.files.find((file) => file.name === "index.html")?.content;
             if (html) {
                 const body = new DOMParser().parseFromString(html, "text/html").body;
@@ -181,6 +228,22 @@ const run = async (message: Extract<PageMessage, { type: "run" }>) => {
                 document.body.append(container);
             }
             loader.require(findFile(message.files, ["src/app.ts", "src/app.js"]));
+        } else {
+            container.id = "app";
+            container.style.height = "100%";
+            document.body.append(container);
+            // The standalone entry imports the stylesheet, but the live frame mounts the component directly.
+            if (message.files.some((file) => file.name === "src/styles.css")) loader.require("src/styles.css");
+            const componentName = message.framework === "vue" ? "src/App.vue" : "src/App.svelte";
+            const component = loader.require(findFile(message.files, [componentName])).default;
+            if (message.framework === "vue") {
+                const app = Vue.createApp(component);
+                app.mount(container);
+                frameworkDispose = () => app.unmount();
+            } else {
+                const instance = Svelte.mount(component, { target: container, renderer: undefined });
+                frameworkDispose = () => Svelte.unmount(instance);
+            }
         }
     } catch (error) {
         if (error instanceof CompileError) report("compile", error.projectError, message.runId);

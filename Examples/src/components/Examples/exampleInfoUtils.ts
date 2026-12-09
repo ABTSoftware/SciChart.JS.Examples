@@ -22,7 +22,7 @@ const createFrameworkPropertyGetter = <T extends string = TFrameworkName, R = st
             const framework = metadata.frameworks[normalizedFramework];
 
             if (!framework) {
-                return defaultValue;
+                return getDerivedFrameworkValue(metadata, normalizedFramework, property, defaultValue);
             }
 
             const value = framework[property];
@@ -31,6 +31,23 @@ const createFrameworkPropertyGetter = <T extends string = TFrameworkName, R = st
             }
             return value as R;
         };
+};
+
+/** Frameworks added after the generated metadata: until an example has its own block, they reuse the React one. */
+const DERIVED_FRAMEWORKS: Record<string, string> = { vue: "Vue", svelte: "Svelte" };
+
+const getDerivedFrameworkValue = <R>(
+    metadata: IExampleMetadata,
+    framework: string,
+    property: EExampleProperty,
+    defaultValue: R
+): R => {
+    const frameworkName = DERIVED_FRAMEWORKS[framework];
+    const react = metadata.frameworks.react;
+    // The React write-up describes React code, so it is not reused for another framework.
+    if (!frameworkName || !react || property === EExampleProperty.MarkdownContent) return defaultValue;
+    const value = react[property];
+    return (typeof value === "string" ? value.replace(/\bReact\b/g, frameworkName) : value ?? defaultValue) as R;
 };
 
 export const createExampleInfo = (metadata: IExampleMetadata): TExampleInfo => ({

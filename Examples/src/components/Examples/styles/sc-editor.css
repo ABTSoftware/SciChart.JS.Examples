@@ -159,6 +159,14 @@
     background-image: url("../../CodePreview/icons/material-angular.svg"),
         url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2371717a' stroke-width='1.5'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
 }
+.sc-editor-explorer > .sc-select.sc-framework-select-vue {
+    background-image: url("../../CodePreview/icons/material-vue.svg"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2371717a' stroke-width='1.5'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+}
+.sc-editor-explorer > .sc-select.sc-framework-select-svelte {
+    background-image: url("../../CodePreview/icons/material-svelte.svg"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2371717a' stroke-width='1.5'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+}
 @supports (appearance: base-select) {
     .sc-editor-explorer > .sc-select::picker-icon {
         display: none;
@@ -272,6 +280,12 @@
 }
 .sc-editor-file-icon[data-kind="csv"] {
     background-image: url("../../CodePreview/icons/material-table.svg");
+}
+.sc-editor-file-icon[data-kind="vue"] {
+    background-image: url("../../CodePreview/icons/material-vue.svg");
+}
+.sc-editor-file-icon[data-kind="svelte"] {
+    background-image: url("../../CodePreview/icons/material-svelte.svg");
 }
 .sc-editor-explorer > .sc-select option::before {
     content: "";

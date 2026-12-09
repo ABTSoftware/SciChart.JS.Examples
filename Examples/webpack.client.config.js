@@ -3,6 +3,8 @@ const CopyPlugin = require("copy-webpack-plugin");
 const webpack = require("webpack");
 const config = require("./config/default");
 const MiniCssExtractPlugin = require("mini-css-extract-plugin");
+const { VueLoaderPlugin } = require("vue-loader");
+const { frameworkVariantRules } = require("./webpack.frameworkVariants.cjs");
 
 module.exports = {
     mode: "production",
@@ -22,9 +24,12 @@ module.exports = {
             },
             {
                 test: /\.tsx?$/,
+                // `<script lang="ts">` blocks of Vue variants have their own rule (see frameworkVariantRules).
+                resourceQuery: { not: [/vue/] },
                 use: { loader: "ts-loader", options: { configFile: "tsconfig.browser.json" } },
                 exclude: /node_modules/,
             },
+            ...frameworkVariantRules({ dev: false }),
             {
                 test: /\.(png|svg|jpg|gif)$/,
                 type: "asset/resource",
@@ -48,6 +53,7 @@ module.exports = {
         ],
     },
     resolve: {
+        conditionNames: ["svelte", "..."],
         extensions: [".tsx", ".ts", ".js", ".css"],
         alias: {
             // "scichart-react": path.resolve(__dirname, "./src/scichart-react"),
@@ -64,6 +70,7 @@ module.exports = {
     // },
     plugins: [
         new webpack.DefinePlugin({ __SCICHART_LAZY_EXAMPLES__: false }),
+        new VueLoaderPlugin(),
         new CopyPlugin({
             patterns: require("./webpack.assets.cjs"),
         }),

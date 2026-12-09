@@ -4,6 +4,9 @@ import { getAngularSandBoxConfig } from "./angularConfig";
 import { getVanillaTsSandBoxConfig } from "./vanillaTsConfig";
 import { csStyles, loadStyles, handleInvalidFrameworkValue, SandboxConfig } from "./sandboxDependencyUtils";
 import { getReactSandBoxConfig } from "./reactConfig";
+import { getVueSandBoxConfig } from "./vueConfig";
+import { getSvelteSandBoxConfig } from "./svelteConfig";
+import { FRAMEWORK_ENTRY_FILES } from "../../../helpers/shared/Helpers/frameworkEntryFiles";
 import * as fs from "fs";
 import * as path from "path";
 import { jsonFile } from "./sandboxPackages";
@@ -15,7 +18,7 @@ const getFrameworkSandboxConfig = async (
     framework: EPageFramework,
     baseUrl: string
 ): Promise<SandboxConfig & { actualFramework: EPageFramework }> => {
-    const entryFiles = { react: "index.tsx", javascript: "vanilla.ts", angular: "angular.ts" };
+    const entryFiles = FRAMEWORK_ENTRY_FILES;
     if (!(framework in entryFiles)) return handleInvalidFrameworkValue(framework as never);
     let actualFramework = framework;
     if (framework !== EPageFramework.React) {
@@ -30,6 +33,8 @@ const getFrameworkSandboxConfig = async (
         react: getReactSandBoxConfig,
         javascript: getVanillaTsSandBoxConfig,
         angular: getAngularSandBoxConfig,
+        vue: getVueSandBoxConfig,
+        svelte: getSvelteSandBoxConfig,
     };
     return { ...(await generators[actualFramework](folderPath, currentExample, baseUrl)), actualFramework };
 };
@@ -60,10 +65,19 @@ export const getSandboxConfig = async (
         [EPageFramework.React]: "src/App.tsx",
         [EPageFramework.Vanilla]: "src/app.ts",
         [EPageFramework.Angular]: "src/app.component.ts",
+        // The styles import goes in a script module, not into the component file.
+        [EPageFramework.Vue]: "src/main.ts",
+        [EPageFramework.Svelte]: "src/main.ts",
     };
     const entryFilePath = entryFiles[config.actualFramework];
     const css = await loadExampleStylesheet(folderPath, config.actualFramework, uiCss, config.files);
-    const frameworkName = { react: "React", javascript: "JavaScript", angular: "Angular" } as const;
+    const frameworkName = {
+        react: "React",
+        javascript: "JavaScript",
+        angular: "Angular",
+        vue: "Vue",
+        svelte: "Svelte",
+    } as const;
     const title =
         typeof currentExample.title === "function"
             ? currentExample.title(frameworkName[config.actualFramework])

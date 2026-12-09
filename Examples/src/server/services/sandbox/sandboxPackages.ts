@@ -11,7 +11,7 @@ const versions: Record<string, string> = {
 export const getExampleDependencies = (files: IFiles, overrides: Record<string, string> = {}) => {
     const dependencies: Record<string, string> = {};
     for (const [name, file] of Object.entries(files)) {
-        if (file.isBinary || !/\.[jt]sx?$/.test(name)) continue;
+        if (file.isBinary || !/\.(?:[jt]sx?|vue|svelte)$/.test(name)) continue;
         for (const reference of moduleReferences(file.content, name)) {
             const specifier = reference.text;
             if (/^(?:\.|\/|https?:|data:|node:)/.test(specifier)) continue;

@@ -46,8 +46,35 @@ const resolveModuleFile = async (basePath: string) => {
     throw new Error(`Example import not found: ${basePath}`);
 };
 
-/** Literal module references, including lazy imports and CommonJS helpers. */
-export const moduleReferences = (source: string, filename: string) => {
+/** Vue and Svelte components keep their imports in `<script>` blocks; everything else in them is markup. */
+export const isComponentFile = (filename: string) => /\.(?:vue|svelte)$/.test(filename);
+
+const scriptBlocks = (source: string) =>
+    [...source.matchAll(/(<script\b[^>]*>)([\s\S]*?)<\/script>/g)].map((match) => ({
+        start: match.index + match[1].length,
+        code: match[2],
+    }));
+
+/** Rewrites each `<script>` block of a Vue/Svelte component and leaves the markup untouched. */
+const rewriteScriptBlocks = async (source: string, rewrite: (code: string) => Promise<string>) => {
+    let output = source;
+    for (const block of scriptBlocks(source).reverse()) {
+        const code = await rewrite(block.code);
+        output = output.slice(0, block.start) + code + output.slice(block.start + block.code.length);
+    }
+    return output;
+};
+
+/**
+ * Literal module references, including lazy imports and CommonJS helpers. For a Vue/Svelte component they come
+ * from all its `<script>` blocks, and only their `text` is meaningful (positions are relative to each block).
+ */
+export const moduleReferences = (source: string, filename: string): ts.StringLiteralLike[] =>
+    isComponentFile(filename)
+        ? scriptBlocks(source).flatMap((block) => scriptModuleReferences(block.code, filename + ".ts"))
+        : scriptModuleReferences(source, filename);
+
+const scriptModuleReferences = (source: string, filename: string) => {
     const references: ts.StringLiteralLike[] = [];
     const visit = (node: ts.Node) => {
         if (
@@ -127,7 +154,10 @@ export const includeExternalModules = async (
     };
 
     const visit = async (source: string, directory: string, ownerPath: string): Promise<string> => {
-        const imports = moduleReferences(source, ownerPath).filter((specifier) => specifier.text.startsWith("."));
+        // `source` is plain script here, also for a component's `<script>` block.
+        const imports = moduleReferences(source, ownerPath.replace(/\.(?:vue|svelte)$/, ".ts")).filter((specifier) =>
+            specifier.text.startsWith(".")
+        );
         const replacements: { start: number; end: number; text: string }[] = [];
         for (const match of imports) {
             const specifier = match.text;
@@ -177,7 +207,9 @@ export const includeExternalModules = async (
         return source;
     };
 
-    let rewritten = await visit(content, folderPath, entryPath);
+    let rewritten = isComponentFile(entryPath)
+        ? await rewriteScriptBlocks(content, (code) => visit(code, folderPath, entryPath))
+        : await visit(content, folderPath, entryPath);
     for (const target of iconModules) {
         const names = new Set<string>();
         let keepAll = false;

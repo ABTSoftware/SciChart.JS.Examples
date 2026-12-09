@@ -13,7 +13,8 @@ export const FRAMEWORK_NAME = {
     [EPageFramework.Vanilla]: "JavaScript",
     [EPageFramework.React]: "React",
     [EPageFramework.Angular]: "Angular",
-    // [EPageFramework.Vue]: "Vue",
+    [EPageFramework.Vue]: "Vue",
+    [EPageFramework.Svelte]: "Svelte",
 } as const;
 
 export const getFrameworkName = (frameWork: EPageFramework) => FRAMEWORK_NAME[frameWork];
@@ -21,7 +22,7 @@ export const getFrameworkName = (frameWork: EPageFramework) => FRAMEWORK_NAME[fr
 const DEFAULT_FRAMEWORK = EPageFramework.React;
 
 export type TPathTemplate = string | ((framework: EPageFramework) => string);
-export type TFrameworkName = "JavaScript" | "Angular" | "React" | "Vue";
+export type TFrameworkName = "JavaScript" | "Angular" | "React" | "Vue" | "Svelte";
 export type TFrameworkTemplate = string | ((framework: TFrameworkName) => string);
 
 export const getFrameworkContent = (content: TFrameworkTemplate, framework: EPageFramework) => {

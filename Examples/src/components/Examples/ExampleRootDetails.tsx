@@ -2,6 +2,7 @@ import { FC, ReactNode, useEffect } from "react";
 import SeoTags from "../SeoTags/SeoTags";
 import { updateGoogleTagManagerPage } from "../../utils/googleTagManager";
 import { getExampleComponent } from "../AppRouter/getExampleComponent";
+import { getFrameworkVariantComponent } from "../AppRouter/getFrameworkVariant";
 import { ExampleStrings } from "./ExampleStrings";
 import { getFrameworkContent } from "../../helpers/shared/Helpers/frameworkParametrization";
 import { _useContext } from "../../helpers/shared/Helpers/Context";
@@ -11,7 +12,9 @@ const ExamplesRootDetails: FC<{ preview?: ReactNode }> = ({ preview }) => {
     const {
         state: { currentExample: examplePage, framework },
     } = _useContext();
-    const ExampleComponent = getExampleComponent(examplePage.id);
+    // Vue and Svelte pages run the example's own App.vue / App.svelte when it has one, otherwise the React one.
+    const ExampleComponent =
+        getFrameworkVariantComponent(examplePage.id, framework) ?? getExampleComponent(examplePage.id);
 
     const seoPrefixTitle = getFrameworkContent(examplePage.pageTitle, framework);
     const seoTitleText = seoPrefixTitle + ExampleStrings.exampleGenericTitleSuffix(framework, seoPrefixTitle);
@@ -37,9 +40,7 @@ const ExamplesRootDetails: FC<{ preview?: ReactNode }> = ({ preview }) => {
                 url={exampleUrl}
                 framework={framework}
             />
-            <div className="sc-app-example">
-                {preview ?? <ExampleComponent />}
-            </div>
+            <div className="sc-app-example">{preview ?? <ExampleComponent />}</div>
         </div>
     );
 };

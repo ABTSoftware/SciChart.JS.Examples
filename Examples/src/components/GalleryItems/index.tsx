@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { Link } from "react-router";
 import { GalleryItem } from "../../helpers/types/types";
 import { _useContext } from "../../helpers/shared/Helpers/Context";
+import { getFrameworkName } from "../../helpers/shared/Helpers/frameworkParametrization";
 
 type TProps = {
     examples: GalleryItem[];
@@ -73,7 +74,7 @@ const Example = React.forwardRef<HTMLHeadingElement, ExampleProps>(
     ({ example, index, isCompact, setIsCompact, needsH1 }, ref) => {
         const { state } = _useContext();
         const framework = state.framework;
-        const frameworkLabel = { javascript: "JavaScript", react: "React", angular: "Angular" }[framework];
+        const frameworkLabel = getFrameworkName(framework);
         const Heading = needsH1 ? "h1" : "h2";
 
         return (

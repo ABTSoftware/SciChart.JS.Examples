@@ -57,7 +57,9 @@ module.exports = function setupMiddleware(app, { withApi = true } = {}) {
     const buildLiveRuntime = require("./buildLiveRuntime.cjs").createLiveRuntimeBuilder();
     app.get(["/live-frame", "/demo/live-frame"], async (req, res, next) => {
         try {
-            res.type("html").set(frameHeaders).send((await buildLiveRuntime()).html);
+            res.type("html")
+                .set(frameHeaders)
+                .send((await buildLiveRuntime()).html);
         } catch (error) {
             next(error);
         }
@@ -94,7 +96,7 @@ module.exports = function setupMiddleware(app, { withApi = true } = {}) {
                 }
                 const example = sourceExamples.get(req.params.example);
                 if (!example) return res.status(404).json({ error: "Example not found" });
-                const framework = ["angular", "javascript", "react"].includes(req.query.framework)
+                const framework = ["angular", "javascript", "react", "vue", "svelte"].includes(req.query.framework)
                     ? req.query.framework
                     : "react";
                 const { readSourceFiles } = loadMock("src/server/services/sandbox/readSourceFiles.ts");

@@ -50,7 +50,7 @@ export const loadExampleStylesheet = async (
         .filter(([name]) => name.endsWith(".css"))
         .map(([, file]) => file.content);
     const source = Object.entries(files)
-        .filter(([name, file]) => !file.isBinary && /\.(?:tsx?|jsx?|html)$/.test(name))
+        .filter(([name, file]) => !file.isBinary && /\.(?:tsx?|jsx?|html|vue|svelte)$/.test(name))
         .map(([, file]) => file.content)
         .join("\n");
     return createExampleStylesheet(

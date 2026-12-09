@@ -8,7 +8,7 @@ The initial server render contains highlighted `<pre><code>` for the selected fi
 
 Design: [LIVE-EDIT-PLAN.md](../../../LIVE-EDIT-PLAN.md) and [ADR 0001](../../../docs/adr/0001-live-preview-runs-in-a-same-origin-frame.md). Terms: [CONTEXT.md](../../../CONTEXT.md).
 
-Pressing **Edit** swaps the highlighted read view for CodeMirror 6 (`CodeMirrorEditor.tsx`, a lazy chunk; the textarea is the fallback if it fails to load). Only `src/*.ts|tsx|js|jsx|css` files are editable (`isEditableFile`); the rest stay in read mode with a "read-only" marker. The server-rendered `<pre><code>` is unchanged and the editor is never part of the initial HTML (`CodePreview.serverRender.test.cjs`).
+Pressing **Edit** swaps the highlighted read view for CodeMirror 6 (`CodeMirrorEditor.tsx`, a lazy chunk; the textarea is the fallback if it fails to load). Editable files under `src/` include TypeScript, JavaScript, CSS, Vue, and Svelte sources. Configuration and declaration files stay in read mode. The server-rendered `<pre><code>` is unchanged and the editor is never part of the initial HTML (`CodePreview.serverRender.test.cjs`).
 
 `CodePreview` keeps the draft and reports it through `onFilesChange`. `AppDetailsRouter` owns what happens next: once the draft differs from the example project (`hasDraft`), `LivePreview` replaces the built-in chart. Auto-run fires one second after the last edit (the switch is remembered in `localStorage`); Run and Ctrl/Cmd+Enter run now. Reset, switching example or framework, and closing the tab ask before discarding a draft (the browser Back button cannot be intercepted by the router in use).
 

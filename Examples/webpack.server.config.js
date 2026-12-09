@@ -43,6 +43,11 @@ module.exports = {
                 exclude: /node_modules/,
             },
             {
+                // Vue/Svelte variants only run in the browser; the server serves their source from disk.
+                test: /\.(vue|svelte)$/,
+                loader: path.resolve(__dirname, "scripts/emptyModuleLoader.cjs"),
+            },
+            {
                 test: /\.(png|svg|jpg|gif)$/,
                 type: "asset/resource",
                 generator: {

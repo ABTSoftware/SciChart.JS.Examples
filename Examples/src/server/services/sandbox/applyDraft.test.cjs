@@ -6,6 +6,8 @@ const { applyDraft, DraftError, MAX_DRAFT_BYTES } = require("./applyDraft.ts");
 const base = {
     "package.json": { content: "{}", isBinary: false },
     "src/App.tsx": { content: "original", isBinary: false },
+    "src/App.vue": { content: "original", isBinary: false },
+    "src/App.svelte": { content: "original", isBinary: false },
     "src/styles.css": { content: "css", isBinary: false },
 };
 // replaces content of known editable files and leaves everything else alone
@@ -14,6 +16,9 @@ assert.equal(merged["src/App.tsx"].content, "edited");
 assert.equal(merged["src/styles.css"].content, "css");
 assert.equal(merged["package.json"].content, "{}");
 assert.equal(base["src/App.tsx"].content, "original", "input is not mutated");
+for (const name of ["src/App.vue", "src/App.svelte"]) {
+    assert.equal(applyDraft(base, [{ name, content: "edited" }])[name].content, "edited");
+}
 
 // a draft file equal to the original is accepted
 assert.equal(applyDraft(base, [{ name: "src/styles.css", content: "css" }])["src/styles.css"].content, "css");

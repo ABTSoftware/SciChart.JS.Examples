@@ -4,6 +4,7 @@ import * as fs from "node:fs";
 import * as os from "node:os";
 import * as path from "node:path";
 import { EPageFramework } from "../src/helpers/shared/Helpers/frameworkTypes";
+import { FRAMEWORK_ENTRY_FILES as entryFiles } from "../src/helpers/shared/Helpers/frameworkEntryFiles";
 import { getSandboxConfig } from "../src/server/services/sandbox";
 import { IFiles, moduleReferences, getSourceFilesForPath } from "../src/server/services/sandbox/sandboxDependencyUtils";
 import { getExampleDependencies, getPackageJson } from "../src/server/services/sandbox/sandboxPackages";
@@ -12,7 +13,7 @@ import { createExampleStylesheet } from "../src/server/services/sandbox/exampleC
 import type { TExampleInfo } from "../src/components/AppRouter/examplePages";
 
 const root = path.resolve("src/components/Examples");
-const entryFiles = { react: "index.tsx", javascript: "vanilla.ts", angular: "angular.ts" };
+const frameworkNames = { javascript: "JavaScript", angular: "Angular", vue: "Vue", svelte: "Svelte" } as const;
 
 let readmeSteps: string;
 const checkProject = (files: IFiles, expectedTitle: string) => {
@@ -255,6 +256,7 @@ const main = async () => {
         }
         examples++;
         for (const framework of Object.values(EPageFramework)) {
+            const hasEntry = entries.some((entry) => entry.name === entryFiles[framework]);
             assert.ok(
                 entries.some((entry) => entry.name === entryFiles[framework]),
                 `${folder}: Missing ${entryFiles[framework]}`
@@ -273,9 +275,7 @@ const main = async () => {
                 assert.equal(config.actualFramework, framework, "Existing variants must not silently fall back");
                 checkProject(
                     config.files,
-                    framework === EPageFramework.React
-                        ? "Sandbox check"
-                        : `${framework === EPageFramework.Vanilla ? "JavaScript" : "Angular"} Sandbox check`
+                    framework === EPageFramework.React ? "Sandbox check" : `${frameworkNames[framework]} Sandbox check`
                 );
                 projects++;
             } catch (error) {

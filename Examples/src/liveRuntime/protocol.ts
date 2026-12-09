@@ -1,6 +1,6 @@
 import type { ProjectFile } from "./moduleLoader";
 
-export type LiveFramework = "react" | "javascript";
+export type LiveFramework = "react" | "javascript" | "vue" | "svelte";
 
 export type PageMessage =
     | {
@@ -36,7 +36,12 @@ export const parsePageMessage = (data: unknown): PageMessage | null => {
     if (data.type === "dispose") return { type: "dispose" };
     if (data.type !== "run") return null;
     const { runId, framework, files, themeName, themeVars } = data;
-    if (!isNumber(runId) || (framework !== "react" && framework !== "javascript") || !isString(themeName)) return null;
+    if (
+        !isNumber(runId) ||
+        !["react", "javascript", "vue", "svelte"].includes(framework as string) ||
+        !isString(themeName)
+    )
+        return null;
     if (!Array.isArray(files) || !files.every((f) => isObject(f) && isString(f.name) && isString(f.content)))
         return null;
     if (!isObject(themeVars) || !Object.values(themeVars).every(isString)) return null;

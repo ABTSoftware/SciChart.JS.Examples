@@ -32,7 +32,7 @@ const files = [
     { name: "package.json", content: "{}" },
 ];
 const live = { availability: "available", autoRun: true, onAutoRunChange() {}, onRun() {}, onPrepare() {} };
-for (const props of [{}, { live }, { live: { ...live, availability: "angular" } }]) {
+for (const props of [{}, { live }, { live: { ...live, availability: "framework" } }]) {
     const html = renderToString(
         React.createElement(MemoryRouter, null, React.createElement(CodePreview, { files, framework: "react", examplePath: "x", ...props }))
     );

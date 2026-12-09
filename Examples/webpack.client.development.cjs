@@ -3,6 +3,8 @@ const webpack = require("webpack");
 const ReactRefreshPlugin = require("@pmmmwh/react-refresh-webpack-plugin");
 const reactRefresh = require("react-refresh-typescript").default;
 const production = require("./webpack.client.config.js");
+const { VueLoaderPlugin } = require("vue-loader");
+const { frameworkVariantRules, isFrameworkVariantRule } = require("./webpack.frameworkVariants.cjs");
 
 module.exports = {
     ...production,
@@ -15,6 +17,7 @@ module.exports = {
             config: [
                 __filename,
                 require.resolve("./webpack.client.config.js"),
+                require.resolve("./webpack.frameworkVariants.cjs"),
                 require.resolve("./webpack.assets.cjs"),
                 require.resolve("./tsconfig.base.json"),
                 require.resolve("./tsconfig.json"),
@@ -29,9 +32,17 @@ module.exports = {
         fallback: { child_process: false, fs: false, crypto: false, net: false, tls: false },
     },
     // Compile chart imports on first use instead of building 181 charts for the gallery.
-    experiments: { lazyCompilation: { entries: false, imports: true } },
+    experiments: {
+        lazyCompilation: {
+            entries: false,
+            imports: true,
+            // Compile each framework runtime before serving components that import it.
+            test: (module) => !/[/\\]node_modules[/\\](?:svelte|vue)[/\\]/.test(module.nameForCondition() ?? ""),
+        },
+    },
     module: {
         rules: production.module.rules
+            .filter((rule) => !isFrameworkVariantRule(rule))
             .map((rule) => {
                 if (String(rule.test) === String(/\.tsx?$/))
                     return {
@@ -52,6 +63,7 @@ module.exports = {
                     };
                 return rule;
             })
+            .concat(frameworkVariantRules({ dev: true }))
             .concat([
                 {
                     test: /\.tsx$/,
@@ -67,7 +79,11 @@ module.exports = {
                 },
             ]),
     },
-    plugins: [new webpack.DefinePlugin({ __SCICHART_LAZY_EXAMPLES__: true }), new ReactRefreshPlugin()],
+    plugins: [
+        new webpack.DefinePlugin({ __SCICHART_LAZY_EXAMPLES__: true }),
+        new VueLoaderPlugin(),
+        new ReactRefreshPlugin(),
+    ],
     devServer: {
         allowedHosts: "all",
         historyApiFallback: true,

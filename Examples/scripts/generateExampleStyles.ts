@@ -1,16 +1,11 @@
 import * as fs from "fs";
 import * as path from "path";
 import { EPageFramework } from "../src/helpers/shared/Helpers/frameworkTypes";
+import { FRAMEWORK_ENTRY_FILES as entryFiles } from "../src/helpers/shared/Helpers/frameworkEntryFiles";
 import { getSourceFilesForPath } from "../src/server/services/sandbox/sandboxDependencyUtils";
 import { generatedStylesPath, readLocalStyles } from "../src/server/services/sandbox/sandboxStyles";
 
 import { createExampleStylesheet } from "../src/server/services/sandbox/exampleCss";
-
-const entryFiles = {
-    [EPageFramework.React]: "index.tsx",
-    [EPageFramework.Vanilla]: "vanilla.ts",
-    [EPageFramework.Angular]: "angular.ts",
-};
 
 /** Run after buildServer copies sources, so local styles.css is never overwritten in the checkout. */
 export const generateExampleStyles = async (examplesRoot = path.resolve("src/components/Examples")) => {
@@ -32,7 +27,7 @@ export const generateExampleStyles = async (examplesRoot = path.resolve("src/com
             if (!entries.some((entry) => entry.name === entryFile)) continue;
             const files = await getSourceFilesForPath(folder, entryFile, "");
             const source = Object.entries(files)
-                .filter(([name, file]) => !file.isBinary && /\.(?:tsx?|jsx?|html)$/.test(name))
+                .filter(([name, file]) => !file.isBinary && /\.(?:tsx?|jsx?|html|vue|svelte)$/.test(name))
                 .map(([, file]) => file.content)
                 .join("\n");
             const html =

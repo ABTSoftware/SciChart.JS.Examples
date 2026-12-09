@@ -151,10 +151,14 @@ const AppDetailsRouter: FC<{
         setEmbedCode(true);
     };
 
-    const liveFramework =
-        sourceFramework === EPageFramework.React || sourceFramework === EPageFramework.Vanilla
-            ? sourceFramework
-            : null;
+    const liveFramework = [
+        EPageFramework.React,
+        EPageFramework.Vanilla,
+        EPageFramework.Vue,
+        EPageFramework.Svelte,
+    ].includes(sourceFramework as EPageFramework)
+        ? sourceFramework
+        : null;
     const liveAvailability = getLiveEditAvailability({
         framework: sourceFramework || selectedFramework,
         liveEdit: currentExample.liveEdit,
@@ -313,7 +317,7 @@ const AppDetailsRouter: FC<{
                                     showLivePreview ? (
                                         <LivePreview
                                             files={draft!}
-                                            framework={liveFramework === EPageFramework.React ? "react" : "javascript"}
+                                            framework={liveFramework.toLowerCase() as "react" | "javascript" | "vue" | "svelte"}
                                             autoRun={autoRun}
                                             runRequest={runRequest}
                                             onConsole={setConsoleEntries}

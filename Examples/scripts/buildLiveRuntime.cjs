@@ -7,6 +7,7 @@ const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
 const esbuild = require("esbuild");
+const { compile: compileSvelte, compileModule: compileSvelteModule } = require("svelte/compiler");
 
 const root = path.resolve(__dirname, "..");
 
@@ -20,6 +21,20 @@ const options = (minify) => ({
     nodePaths: [path.join(root, "node_modules")],
     define: { "process.env.NODE_ENV": '"production"' },
     logLevel: "error",
+    plugins: [
+        {
+            name: "svelte-components",
+            setup(build) {
+                build.onLoad({ filter: /\.svelte(?:\.js)?$/ }, async ({ path: filename }) => {
+                    const source = await fs.promises.readFile(filename, "utf8");
+                    const compiled = filename.endsWith(".svelte.js")
+                        ? compileSvelteModule(source, { filename, generate: "client" })
+                        : compileSvelte(source, { filename, generate: "client" });
+                    return { contents: compiled.js.code, loader: "js" };
+                });
+            },
+        },
+    ],
 });
 
 const frameHtml = (scriptName) =>

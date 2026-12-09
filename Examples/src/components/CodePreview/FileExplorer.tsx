@@ -111,12 +111,8 @@ export function FileExplorer({ files, selectedName, modifiedNames, onSelect }: P
                 <option value={EPageFramework.Vanilla}>JavaScript</option>
                 <option value={EPageFramework.React}>React</option>
                 <option value={EPageFramework.Angular}>Angular</option>
-                <option value="vue" disabled>
-                    Vue (soon)
-                </option>
-                <option value="svelte" disabled>
-                    Svelte (soon)
-                </option>
+                <option value={EPageFramework.Vue}>Vue</option>
+                <option value={EPageFramework.Svelte}>Svelte</option>
             </select>
             <ul ref={treeRef} role="tree" aria-label="Example project" onKeyDown={handleKeyDown}>
                 {visible.map(({ node, level }) => (

@@ -20,6 +20,7 @@ import js from "react-syntax-highlighter/dist/esm/languages/hljs/javascript";
 import css from "react-syntax-highlighter/dist/esm/languages/hljs/css";
 import json from "react-syntax-highlighter/dist/esm/languages/hljs/json";
 import xml from "react-syntax-highlighter/dist/esm/languages/hljs/xml";
+import { svelteLanguage, vueLanguage } from "./componentLanguages";
 import { EPageFramework, FRAMEWORK_NAME } from "../../helpers/shared/Helpers/frameworkParametrization";
 import { ETheme, type ExampleSourceFile } from "../../helpers/types/types";
 import { _useContext } from "../../helpers/shared/Helpers/Context";
@@ -55,6 +56,8 @@ const EditorLanguageMap: Record<string, string> = {
     tsx: "typescript",
     csv: "csv",
     json: "json",
+    vue: "vue",
+    svelte: "svelte",
 };
 
 SyntaxHighlighter.registerLanguage("typescript", ts);
@@ -63,6 +66,8 @@ SyntaxHighlighter.registerLanguage("css", css);
 SyntaxHighlighter.registerLanguage("json", json);
 SyntaxHighlighter.registerLanguage("xml", xml);
 SyntaxHighlighter.registerLanguage("html", xml);
+SyntaxHighlighter.registerLanguage("vue", vueLanguage);
+SyntaxHighlighter.registerLanguage("svelte", svelteLanguage);
 
 const DarkStyles: Record<string, CSSProperties> = {
     hljs: {

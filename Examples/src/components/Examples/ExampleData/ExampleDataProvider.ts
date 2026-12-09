@@ -27,7 +27,7 @@ export type TPriceBar = {
 export const baseUrl =
     typeof window !== "undefined" &&
     !window.location.hostname.includes("scichart.com") &&
-    !window.location.hostname.includes("localhost")
+    !["localhost", "127.0.0.1", "[::1]"].includes(window.location.hostname)
         ? "https://www.scichart.com/demo/"
         : "";
 

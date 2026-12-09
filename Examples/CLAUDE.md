@@ -18,6 +18,7 @@ guide does not cover.
 | `<name>.jpg`                | thumbnail, 750x500, 20-50 KB                                              |
 | `vanilla.ts` / `angular.ts` | optional standalone framework sources; newer examples omit them           |
 | `createExample.ts`          | DOM port of `index.tsx` shared by `vanilla.ts` and `angular.ts`           |
+| `App.vue` / `App.svelte`    | optional Vue / Svelte versions of `index.tsx` (see below)                 |
 
 Register it in two places, or it will not appear:
 
@@ -37,6 +38,10 @@ or `react` block.
 Every field is required per framework; only `markdownContent` may be `null` (use that rather than
 inventing framework-specific prose you cannot verify).
 
+The exception is `vue` and `svelte`: when their block is missing, the getter reuses the `react` one with
+the word "React" replaced by "Vue"/"Svelte", and gives no `markdownContent` (the React write-up describes
+React code). Add a real `vue`/`svelte` block once an example has its own copy for that framework.
+
 Before committing a new example:
 
 ```bash
@@ -44,6 +49,23 @@ for f in $(find src/components/Examples -name exampleInfo.tsx); do
     grep -q "angular:" "$f" || echo "missing angular: $f"
 done
 ```
+
+## Vue and Svelte variants
+
+Every example has `App.vue` and `App.svelte` beside `index.tsx`. Those components power the gallery pages,
+source editor, project ZIPs, StackBlitz, and CodeSandbox.
+
+-   Use `scichart-vue` / `scichart-svelte` with the shared chart initializer, or mount and dispose the
+    shared `createExample.ts` demo when it already provides the chart layout and controls.
+-   `src/components/AppRouter/getFrameworkVariant.ts` finds variants with `require.context` and mounts
+    them into the React page as islands (`createApp` / `mount`), each in its own lazy chunk. The server
+    build stubs `.vue`/`.svelte` with `scripts/emptyModuleLoader.cjs`; it only serves their source.
+-   Loaders live in `webpack.frameworkVariants.cjs`. The Vue TypeScript rule has an unusual `exclude`
+    because VueLoaderPlugin copies rules matching a bare `test.ts` onto SFC blocks; read its comment
+    before touching it.
+-   Install `scichart-vue` and `scichart-svelte` from npm. Exported projects reuse the dependency
+    ranges in `package.json` through `sandboxPackages.ts`.
+-   Live editing supports React, JavaScript, Vue, and Svelte unless the example sets `liveEdit: false`.
 
 ## Validating a change
 

@@ -1,10 +1,10 @@
-// Checks that every example project runs in the live frame, in React and JavaScript.
+// Checks that every editable example runs in the live frame.
 //
 //   npm run dev                                   (in another terminal)
 //   npm run checkLiveExamples                     all examples
 //   npm run checkLiveExamples -- <path> [...]     e.g. line-chart
 //
-// Options: --framework=react|javascript   one framework only
+// Options: --framework=react|javascript|vue|svelte   one framework only
 //          --dev=<origin>                 dev server origin (default http://localhost:8080)
 //          --workers=<n>                  parallel pages (default 3)
 //
@@ -20,10 +20,10 @@ const args = process.argv.slice(2);
 const option = (name, fallback) => (args.find((arg) => arg.startsWith(`--${name}=`)) ?? "").split("=")[1] || fallback;
 const dev = option("dev", "http://localhost:8080");
 const workers = Number(option("workers", "3"));
-const frameworks = option("framework", "") ? [option("framework")] : ["react", "javascript"];
+const frameworks = option("framework", "") ? [option("framework")] : ["react", "javascript", "vue", "svelte"];
 const selected = args.filter((arg) => !arg.startsWith("--"));
 const PROVIDED =
-    /^(react|react-dom|react-dom\/client|react\/jsx-runtime|scichart|scichart\/.+|scichart-react|scichart-financial-tools|rxjs|zustand|zustand\/vanilla)$/;
+    /^(react|react-dom|react-dom\/client|react\/jsx-runtime|vue|svelte|scichart|scichart\/.+|scichart-(react|vue|svelte|financial-tools)|rxjs|zustand|zustand\/vanilla)$/;
 
 const examplePaths = () => {
     require("ts-node").register({
@@ -44,7 +44,7 @@ const examplePaths = () => {
 const skipped = [];
 
 /** Runs inside the page: hosts the frame the way the example page will, and runs one project in it. */
-const harness = () => {
+const harness = (frameUrl) => {
     let frame,
         runId = 0,
         runsInFrame = 0;
@@ -66,9 +66,10 @@ const harness = () => {
     window.__live = {
         async open() {
             runsInFrame = 0;
+            events.length = 0;
             frame = document.createElement("iframe");
             frame.style.cssText = "width:1200px;height:800px;border:0";
-            frame.src = "/live-frame";
+            frame.src = frameUrl;
             document.body.append(frame);
             await waitFor((m) => m.type === "ready", 20000);
         },
@@ -96,8 +97,15 @@ const harness = () => {
                 const ms = Math.round(performance.now() - sent);
                 await new Promise((r) => setTimeout(r, 400));
                 const doc = frame.contentDocument;
-                const canvases = [...doc.querySelectorAll("canvas")].filter((c) => c.width > 0 && c.height > 0).length;
-                const errors = events.filter((m) => m.type === "error");
+                const countCanvases = () =>
+                    [...doc.querySelectorAll("canvas")].filter((canvas) => canvas.width > 0 && canvas.height > 0).length;
+                const runErrors = () => events.filter((m) => m.runId === id && m.type === "error");
+                const deadline = Date.now() + 12000;
+                while (!countCanvases() && !runErrors().length && Date.now() < deadline) {
+                    await new Promise((resolve) => setTimeout(resolve, 100));
+                }
+                const canvases = countCanvases();
+                const errors = runErrors();
                 return { ok: done.type === "run-ok" && !errors.length, canvases, ms, errors };
             } catch (e) {
                 return {
@@ -136,17 +144,18 @@ const main = async () => {
         const page = await ctx.newPage();
         // A real same-origin document to host the frame.
         await page.goto(dev + "/robots.txt");
-        await page.evaluate(harness);
-        await page.evaluate(() => window.__live.open());
+        await page.evaluate(harness, dev + "/live-frame");
         return { ctx, page };
     };
     const runJob = async (page, example, framework) => {
         const label = `${example} (${framework})`;
         const response = await fetch(`${dev}/source/${example}?framework=${framework}`);
         if (!response.ok) throw new Error(`source ${response.status}`);
-        const { files } = await response.json();
-        for (const file of files.filter((f) => /^src\/.*\.tsx?$/.test(f.name)))
-            for (const m of file.content.matchAll(/(?:from|import)\s*["']([^"'.][^"']*)["']/g))
+        const project = await response.json();
+        if (project.framework !== framework) throw new Error(`expected ${framework} source, got ${project.framework}`);
+        const { files } = project;
+        for (const file of files.filter((f) => /^src\/.*\.(?:tsx?|vue|svelte)$/.test(f.name)))
+            for (const m of file.content.matchAll(/\b(?:from|import)\s*["']([@a-zA-Z0-9][^"'\s]*)["']/g))
                 if (!PROVIDED.test(m[1])) missingImports.set(example, [...(missingImports.get(example) ?? []), m[1]]);
         const first = await page.evaluate(([f, fw]) => window.__live.run(f, fw), [files, framework]);
         const second = first.ok
@@ -157,7 +166,7 @@ const main = async () => {
             ? first
             : !second.ok
             ? second
-            : !first.canvases
+            : !first.canvases || !second.canvases
             ? { errors: [{ message: "no canvas" }] }
             : null;
         if (problem)
@@ -172,7 +181,10 @@ const main = async () => {
         while (jobs.length) {
             const [example, framework] = jobs.shift();
             try {
+                // The gallery opens a fresh preview when switching examples. Reruns of the same example share a frame.
+                await session.page.evaluate(() => window.__live.open());
                 await withTimeout(runJob(session.page, example, framework));
+                await session.page.evaluate(() => window.__live.close());
             } catch (error) {
                 failures.push(`${example} (${framework}): ${error.message}`);
                 // The page may be wedged by the example: start over with a fresh one.

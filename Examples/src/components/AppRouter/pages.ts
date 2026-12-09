@@ -21,5 +21,15 @@ export const PAGES: Record<string, TPage> = {
         id: "angularHome",
         title: "Homepage",
         path: `/angular`,
-    }
+    },
+    vueHome: {
+        id: "vueHome",
+        title: "Homepage",
+        path: `/vue`,
+    },
+    svelteHome: {
+        id: "svelteHome",
+        title: "Homepage",
+        path: `/svelte`,
+    },
 };
