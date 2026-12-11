@@ -23,8 +23,8 @@
   "dependencies": {
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "scichart": "6.0.6",
-    "scichart-react": "2.0.0"
+    "scichart": "6.0.19",
+    "scichart-react": "2.3.0"
   },
   "overrides": {
     "scichart": "$scichart"

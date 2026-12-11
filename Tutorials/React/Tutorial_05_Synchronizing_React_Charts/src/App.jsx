@@ -8,9 +8,7 @@ import { AxisSynchroniser } from "./AxisSynchronizer";
 
 function App() {
   const [charts, setCharts] = useState([0, 1]); // Initialize with 2 charts
-  const [axisSynchronizer, setAxisSynchronizer] = useState(
-    new AxisSynchroniser()
-  );
+  const [axisSynchronizer] = useState(() => new AxisSynchroniser());
   // #endregion
 
   // Create a DataManager class to proxy fetching data
@@ -57,7 +55,9 @@ function App() {
               // onInit cannot be an async function, so use dataManager.fetchData().then() to update the chart
               onInit={(initResult) => {
                 dataManager.fetchData(chartId).then((data) => {
-                  initResult.setData(data.xValues, data.yValues);
+                  if (!initResult.sciChartSurface.isDeleted) {
+                    initResult.setData(data.xValues, data.yValues);
+                  }
                 });
 
                 // After init, add the chart to axis synchronizer
