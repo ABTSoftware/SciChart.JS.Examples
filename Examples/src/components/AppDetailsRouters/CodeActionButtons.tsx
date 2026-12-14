@@ -75,7 +75,7 @@ export const CodeActionButtons: FC<CodeActionButtonsProps> = ({ className, draft
             */}
             <CodeActionButton
                 iconName="codesandbox"
-                label="&nbsp;Edit"
+                label="Open in CodeSandbox"
                 className={`sc-editor-action sc-editor-action-dark`}
                 onClick={(e) => handleSandboxClick(e, SandboxPlatform.CodeSandbox)}
                 title={`Open ${draftFiles ? "your edits" : getFrameworkContent(currentExample.title, selectedFramework)} in CodeSandbox`}
