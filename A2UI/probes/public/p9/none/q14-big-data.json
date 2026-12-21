@@ -1,0 +1,15 @@
+{
+  "arm": "none",
+  "id": "q14-big-data",
+  "exitCode": 0,
+  "wallMs": 17384,
+  "isError": false,
+  "numTurns": 1,
+  "durationMs": 13545,
+  "costUsdEstimate": 0.1562314,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "hasCode": true,
+  "resultChars": 1761
+}

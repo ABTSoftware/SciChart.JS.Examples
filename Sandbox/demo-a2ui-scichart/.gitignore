@@ -1,0 +1,4 @@
+node_modules
+dist
+# Copied from @a2ui/sandbox by scripts/copy-sandbox.mjs
+public/a2ui-sandbox

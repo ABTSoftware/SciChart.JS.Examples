@@ -1,0 +1,15 @@
+{
+  "arm": "guidance",
+  "id": "q16-error-bars",
+  "exitCode": 0,
+  "wallMs": 17428,
+  "isError": false,
+  "numTurns": 4,
+  "durationMs": 15510,
+  "costUsdEstimate": 0.233565,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "hasCode": true,
+  "resultChars": 2720
+}

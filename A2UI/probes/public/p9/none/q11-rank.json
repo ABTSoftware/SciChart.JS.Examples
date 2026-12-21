@@ -1,0 +1,15 @@
+{
+  "arm": "none",
+  "id": "q11-rank",
+  "exitCode": 0,
+  "wallMs": 20575,
+  "isError": false,
+  "numTurns": 1,
+  "durationMs": 18541,
+  "costUsdEstimate": 0.1680234,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "hasCode": true,
+  "resultChars": 2571
+}

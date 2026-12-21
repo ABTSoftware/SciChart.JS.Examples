@@ -1,0 +1,15 @@
+{
+  "arm": "guidance",
+  "id": "q17-annotations",
+  "exitCode": 0,
+  "wallMs": 25592,
+  "isError": false,
+  "numTurns": 5,
+  "durationMs": 23532,
+  "costUsdEstimate": 0.24645480000000003,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "hasCode": true,
+  "resultChars": 2730
+}

@@ -1,0 +1,15 @@
+{
+  "arm": "none",
+  "id": "q08-log-axis",
+  "exitCode": 0,
+  "wallMs": 17318,
+  "isError": false,
+  "numTurns": 1,
+  "durationMs": 14915,
+  "costUsdEstimate": 0.1595114,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "hasCode": true,
+  "resultChars": 1995
+}

@@ -1,0 +1,15 @@
+{
+  "arm": "none",
+  "id": "q12-two-axes",
+  "exitCode": 0,
+  "wallMs": 20199,
+  "isError": false,
+  "numTurns": 1,
+  "durationMs": 18168,
+  "costUsdEstimate": 0.1694274,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "hasCode": true,
+  "resultChars": 2673
+}

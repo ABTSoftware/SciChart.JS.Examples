@@ -1,0 +1,34 @@
+{
+  "name": "scichart-a2ui-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SciChart.js charts in Google's A2UI 1.0: a scichart-react catalog component with live data, plus agent-written charts in McpApp sandboxes",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "predev": "node scripts/copy-sandbox.mjs",
+    "dev": "vite",
+    "prebuild": "node scripts/copy-sandbox.mjs",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@a2ui/catalog-mcp": "^0.2.0",
+    "@a2ui/react": "^0.17.0",
+    "@a2ui/sandbox": "^0.1.0",
+    "@a2ui/web_core": "^0.17.0",
+    "@anthropic-ai/sdk": "^1.17.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "scichart": "^6.0.19",
+    "scichart-react": "^2.3.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
+  }
+}

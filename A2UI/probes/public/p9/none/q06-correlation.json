@@ -1,0 +1,15 @@
+{
+  "arm": "none",
+  "id": "q06-correlation",
+  "exitCode": 0,
+  "wallMs": 24805,
+  "isError": false,
+  "numTurns": 1,
+  "durationMs": 20937,
+  "costUsdEstimate": 0.17539539999999998,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "hasCode": true,
+  "resultChars": 3552
+}

@@ -19,6 +19,10 @@ Boilerplates for popular JavaScript frameworks can be found here. If you are usi
 
 The latest boilerplates could be found at [BoilerPlates](../BoilerPlates/)
 
+## AI agent UIs
+
+- [A2UI 1.0 + SciChart.js](demo-a2ui-scichart): SciChart.js charts in Google's A2UI, as a scichart-react catalog component with live data, and as agent-written code in A2UI's sandboxed `McpApp`
+
 > Using a wierd and wonderful javascript framework and need a boilerplate?  
 > Or, found a bug or issue in one of our boilerplates?
 >

@@ -1,0 +1,15 @@
+{
+  "arm": "guidance",
+  "id": "q13-readout",
+  "exitCode": 0,
+  "wallMs": 23703,
+  "isError": false,
+  "numTurns": 4,
+  "durationMs": 19766,
+  "costUsdEstimate": 0.22449439999999998,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "hasCode": true,
+  "resultChars": 2987
+}

@@ -1,0 +1,15 @@
+{
+  "arm": "guidance",
+  "id": "q18-labels",
+  "exitCode": 0,
+  "wallMs": 20476,
+  "isError": false,
+  "numTurns": 4,
+  "durationMs": 18354,
+  "costUsdEstimate": 0.24245419999999998,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "hasCode": true,
+  "resultChars": 2193
+}

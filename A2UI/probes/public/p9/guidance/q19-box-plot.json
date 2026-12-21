@@ -1,0 +1,15 @@
+{
+  "arm": "guidance",
+  "id": "q19-box-plot",
+  "exitCode": 0,
+  "wallMs": 26800,
+  "isError": false,
+  "numTurns": 4,
+  "durationMs": 24715,
+  "costUsdEstimate": 0.23645780000000002,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "hasCode": true,
+  "resultChars": 4146
+}

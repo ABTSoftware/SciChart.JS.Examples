@@ -1,0 +1,15 @@
+{
+  "arm": "none",
+  "id": "q02-compare",
+  "exitCode": 0,
+  "wallMs": 19188,
+  "isError": false,
+  "numTurns": 1,
+  "durationMs": 17178,
+  "costUsdEstimate": 0.16751539999999998,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "hasCode": true,
+  "resultChars": 2995
+}

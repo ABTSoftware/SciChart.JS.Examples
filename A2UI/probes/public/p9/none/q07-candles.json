@@ -1,0 +1,15 @@
+{
+  "arm": "none",
+  "id": "q07-candles",
+  "exitCode": 0,
+  "wallMs": 16019,
+  "isError": false,
+  "numTurns": 1,
+  "durationMs": 13896,
+  "costUsdEstimate": 0.1595674,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "hasCode": true,
+  "resultChars": 2615
+}

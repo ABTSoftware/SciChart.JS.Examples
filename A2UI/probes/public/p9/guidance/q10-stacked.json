@@ -1,0 +1,15 @@
+{
+  "arm": "guidance",
+  "id": "q10-stacked",
+  "exitCode": 0,
+  "wallMs": 17532,
+  "isError": false,
+  "numTurns": 4,
+  "durationMs": 15424,
+  "costUsdEstimate": 0.20887260000000002,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "hasCode": true,
+  "resultChars": 1952
+}

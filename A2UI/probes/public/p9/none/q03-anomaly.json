@@ -1,0 +1,15 @@
+{
+  "arm": "none",
+  "id": "q03-anomaly",
+  "exitCode": 0,
+  "wallMs": 22811,
+  "isError": false,
+  "numTurns": 1,
+  "durationMs": 20715,
+  "costUsdEstimate": 0.1777074,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "hasCode": true,
+  "resultChars": 4110
+}

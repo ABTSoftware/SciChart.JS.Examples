@@ -1,0 +1,15 @@
+{
+  "arm": "none",
+  "id": "q15-band",
+  "exitCode": 0,
+  "wallMs": 23400,
+  "isError": false,
+  "numTurns": 1,
+  "durationMs": 21343,
+  "costUsdEstimate": 0.1773994,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "hasCode": true,
+  "resultChars": 3609
+}

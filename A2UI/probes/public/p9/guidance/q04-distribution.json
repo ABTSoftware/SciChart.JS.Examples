@@ -1,0 +1,15 @@
+{
+  "arm": "guidance",
+  "id": "q04-distribution",
+  "exitCode": 0,
+  "wallMs": 31727,
+  "isError": false,
+  "numTurns": 5,
+  "durationMs": 29620,
+  "costUsdEstimate": 0.2695918,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "hasCode": true,
+  "resultChars": 4487
+}

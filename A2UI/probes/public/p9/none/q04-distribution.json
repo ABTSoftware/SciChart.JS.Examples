@@ -1,0 +1,15 @@
+{
+  "arm": "none",
+  "id": "q04-distribution",
+  "exitCode": 0,
+  "wallMs": 36010,
+  "isError": false,
+  "numTurns": 1,
+  "durationMs": 34027,
+  "costUsdEstimate": 0.1977234,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "hasCode": true,
+  "resultChars": 4720
+}

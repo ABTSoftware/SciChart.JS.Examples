@@ -1,0 +1,15 @@
+{
+  "arm": "guidance",
+  "id": "q09-heatmap",
+  "exitCode": 0,
+  "wallMs": 21207,
+  "isError": false,
+  "numTurns": 4,
+  "durationMs": 18999,
+  "costUsdEstimate": 0.2283902,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "hasCode": true,
+  "resultChars": 3652
+}

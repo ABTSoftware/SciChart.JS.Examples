@@ -1,0 +1,15 @@
+{
+  "arm": "guidance",
+  "id": "q20-polar",
+  "exitCode": 0,
+  "wallMs": 28968,
+  "isError": false,
+  "numTurns": 4,
+  "durationMs": 25133,
+  "costUsdEstimate": 0.254733,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "hasCode": true,
+  "resultChars": 3925
+}

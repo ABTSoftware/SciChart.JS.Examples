@@ -1,0 +1,15 @@
+{
+  "arm": "guidance",
+  "id": "q03-anomaly",
+  "exitCode": 0,
+  "wallMs": 21491,
+  "isError": false,
+  "numTurns": 4,
+  "durationMs": 19378,
+  "costUsdEstimate": 0.24022639999999998,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "hasCode": true,
+  "resultChars": 3218
+}

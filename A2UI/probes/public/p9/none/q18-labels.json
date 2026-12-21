@@ -1,0 +1,15 @@
+{
+  "arm": "none",
+  "id": "q18-labels",
+  "exitCode": 0,
+  "wallMs": 24495,
+  "isError": false,
+  "numTurns": 1,
+  "durationMs": 22572,
+  "costUsdEstimate": 0.1743194,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "hasCode": true,
+  "resultChars": 2932
+}

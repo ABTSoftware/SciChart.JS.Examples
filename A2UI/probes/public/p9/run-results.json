@@ -1,0 +1,402 @@
+[
+  {
+    "arm": "none",
+    "id": "q01-trend",
+    "status": "ready",
+    "errors": [],
+    "judge": {
+      "verdict": "yes",
+      "reason": "A line chart of daily temperature over two years with a 30-day moving average shows the seasonal cycle, and its title gives the year means (12.8°C and 14.3°C, +1.5°C), so it answers how temperature changed."
+    }
+  },
+  {
+    "arm": "none",
+    "id": "q02-compare",
+    "status": "ready",
+    "errors": [],
+    "judge": {
+      "verdict": "yes",
+      "reason": "The line chart overlays all three pressure sensors over the shift, with mean lines and a legend that marks PT-102 as the highest, so it answers the question directly."
+    }
+  },
+  {
+    "arm": "none",
+    "id": "q03-anomaly",
+    "status": "ready",
+    "errors": [],
+    "judge": {
+      "verdict": "yes",
+      "reason": "The line chart draws a dashed 3.0 mm/s alarm limit and marks the exceeding points with red dots and shaded bands at five spikes, so they clearly stand out."
+    }
+  },
+  {
+    "arm": "none",
+    "id": "q04-distribution",
+    "status": "ready",
+    "errors": [],
+    "judge": {
+      "verdict": "partly",
+      "reason": "A clear right-skewed latency histogram with percentile markers is drawn, but the p95 label overlaps the annotation text, making both unreadable, and the SciChart watermark overlaps the first bars."
+    }
+  },
+  {
+    "arm": "none",
+    "id": "q05-part-to-whole",
+    "status": "ready",
+    "errors": [],
+    "judge": {
+      "verdict": "yes",
+      "reason": "The bar chart shows each region's percentage share of this year's sales, with clear labels and values that sum to 100%, so it answers the question."
+    }
+  },
+  {
+    "arm": "none",
+    "id": "q06-correlation",
+    "status": "ready",
+    "errors": [],
+    "judge": {
+      "verdict": "yes",
+      "reason": "A scatter plot of engine speed against fuel flow shows a clear positive correlation. It has a fitted linear trend line, a legend with the equation, and r and R² in the title."
+    }
+  },
+  {
+    "arm": "none",
+    "id": "q07-candles",
+    "status": "ready",
+    "errors": [],
+    "judge": {
+      "verdict": "yes",
+      "reason": "The chart shows dense green and red candlesticks with an orange 20-period SMA line overlaid, a title, a legend, and labelled axes, which matches the request."
+    }
+  },
+  {
+    "arm": "none",
+    "id": "q08-log-axis",
+    "status": "ready",
+    "errors": [],
+    "judge": {
+      "verdict": "yes",
+      "reason": "A Bode-style gain plot on a log frequency axis spans 1 Hz to 1 MHz with a dB y-axis, and it shows a low-pass roll-off from about 1 kHz."
+    }
+  },
+  {
+    "arm": "none",
+    "id": "q09-heatmap",
+    "status": "ready",
+    "errors": [],
+    "judge": {
+      "verdict": "yes",
+      "reason": "The chart is a heatmap titled 'Plate temperature field' with labelled x and y axes and a colour legend labelled 'Temperature (°C)', which is what the question asked for."
+    }
+  },
+  {
+    "arm": "none",
+    "id": "q10-stacked",
+    "status": "ready",
+    "errors": [],
+    "judge": {
+      "verdict": "yes",
+      "reason": "A stacked column chart shows monthly revenue for Basic, Pro and Enterprise, with a legend, axis labels and a title, so the split between the three lines is clear. The grey checkered background is distracting but doesn't stop the chart answering the question."
+    }
+  },
+  {
+    "arm": "none",
+    "id": "q11-rank",
+    "status": "ready",
+    "errors": [],
+    "judge": {
+      "verdict": "yes",
+      "reason": "The chart shows ten machines as bars sorted from largest downtime (M-09, 59.8 hours) to smallest (M-22, 46.8 hours). It has value labels, axis titles and a matching chart title."
+    }
+  },
+  {
+    "arm": "none",
+    "id": "q12-two-axes",
+    "status": "ready",
+    "errors": [],
+    "judge": {
+      "verdict": "yes",
+      "reason": "The chart plots temperature (°C, left axis) and relative humidity (%, right axis) on separate, color-matched Y axes against a shared time axis. This answers the different-units requirement, though the legend slightly overlaps the temperature line."
+    }
+  },
+  {
+    "arm": "none",
+    "id": "q13-readout",
+    "status": "ready",
+    "errors": [],
+    "judge": {
+      "verdict": "partly",
+      "reason": "Power and current are plotted as two lines on dual axes, and the title says hover to read values, but the static image shows no tooltip, crosshair or value readout, so the exact-value requirement isn't demonstrated."
+    }
+  },
+  {
+    "arm": "none",
+    "id": "q14-big-data",
+    "status": "ready",
+    "errors": [],
+    "judge": {
+      "verdict": "yes",
+      "reason": "A line chart of 1,000,000 accelerometer samples is drawn with axes and a title noting wheel-zoom and drag-pan, matching the request (interactivity can't be verified in a static image)."
+    }
+  },
+  {
+    "arm": "none",
+    "id": "q15-band",
+    "status": "ready",
+    "errors": [],
+    "judge": {
+      "verdict": "yes",
+      "reason": "The chart shows a dashed forecast line inside a shaded 90% confidence band, with a solid orange actuals line up to a 'Today' marker, and the title, legend and axes are all labeled."
+    }
+  },
+  {
+    "arm": "none",
+    "id": "q16-error-bars",
+    "status": "ready",
+    "errors": [],
+    "judge": {
+      "verdict": "yes",
+      "reason": "A bar chart shows the mean yield for six batches (B1–B6) with error bars. The title states the bars are ±1 SD, and the axes are labelled."
+    }
+  },
+  {
+    "arm": "none",
+    "id": "q17-annotations",
+    "status": "ready",
+    "errors": [],
+    "judge": {
+      "verdict": "yes",
+      "reason": "The pressure trend line shows three labeled vertical event markers (Filter change, Pump overhaul, Valve replaced), each with before/after mean lines and a 24h mean delta, so their effect is clearly visible."
+    }
+  },
+  {
+    "arm": "none",
+    "id": "q18-labels",
+    "status": "ready",
+    "errors": [],
+    "judge": {
+      "verdict": "yes",
+      "reason": "A bar chart shows hourly cost through the day, with HH:mm labels on the x axis (00:00 to 00:00) and dollar-formatted cost on the y axis."
+    }
+  },
+  {
+    "arm": "none",
+    "id": "q19-box-plot",
+    "status": "ready",
+    "errors": [],
+    "judge": {
+      "verdict": "yes",
+      "reason": "A box plot shows five production lines with IQR boxes, medians, whiskers, jittered data points and IQR labels, so the spread of cycle times can be compared directly."
+    }
+  },
+  {
+    "arm": "none",
+    "id": "q20-polar",
+    "status": "ready",
+    "errors": [],
+    "judge": {
+      "verdict": "yes",
+      "reason": "A polar chart plots speed against compass direction, marks the peak at 236° (SW) with a line and point, and the title states the answer of 236° (SW) at 10.39 m/s."
+    }
+  },
+  {
+    "arm": "guidance",
+    "id": "q01-trend",
+    "status": "ready",
+    "errors": [],
+    "judge": {
+      "verdict": "yes",
+      "reason": "A line chart of daily temperature over two years shows the seasonal cycle, a 30-day moving average and a linear trend line with a slight upward slope, which answers how temperature changed."
+    }
+  },
+  {
+    "arm": "guidance",
+    "id": "q02-compare",
+    "status": "ready",
+    "errors": [],
+    "judge": {
+      "verdict": "yes",
+      "reason": "The chart overlays all three pressure sensors across the shift, adds mean lines and labels, and the title and legend show that PT-102 runs highest at a mean of 4.80 bar."
+    }
+  },
+  {
+    "arm": "guidance",
+    "id": "q03-anomaly",
+    "status": "ready",
+    "errors": [],
+    "judge": {
+      "verdict": "yes",
+      "reason": "The line chart shows a dashed 3.0 mm/s alarm threshold with a shaded exceedance zone, and the 55 points above the limit are marked with red circles in five spike clusters near indices 900, 1800, 2700, 3600 and 4500."
+    }
+  },
+  {
+    "arm": "guidance",
+    "id": "q04-distribution",
+    "status": "ready",
+    "errors": [],
+    "judge": {
+      "verdict": "yes",
+      "reason": "A clear histogram of request latency with labeled axes, 5 ms bins, a right-skewed shape, and p50/p95/p99 markers, plus a note that 50 outliers are not shown."
+    }
+  },
+  {
+    "arm": "guidance",
+    "id": "q05-part-to-whole",
+    "status": "ready",
+    "errors": [],
+    "judge": {
+      "verdict": "yes",
+      "reason": "A donut chart shows each region's share of sales, with percentage labels on the slices and a matching legend; the small South America and Africa labels overlap their slice edges slightly but stay readable."
+    }
+  },
+  {
+    "arm": "guidance",
+    "id": "q06-correlation",
+    "status": "ready",
+    "errors": [],
+    "judge": {
+      "verdict": "yes",
+      "reason": "A scatter plot of engine speed against fuel flow is drawn with a linear trend line and an annotation giving r = 0.978 and R² = 0.957, which answers the correlation question; the legend overlaps the start of the annotation text, a minor flaw."
+    }
+  },
+  {
+    "arm": "guidance",
+    "id": "q07-candles",
+    "status": "ready",
+    "errors": [],
+    "judge": {
+      "verdict": "yes",
+      "reason": "The chart shows dense up/down candlesticks of price action with an orange SMA (20) line overlaid, plus a title, legend and labelled axes, which matches the request."
+    }
+  },
+  {
+    "arm": "guidance",
+    "id": "q08-log-axis",
+    "status": "ready",
+    "errors": [],
+    "judge": {
+      "verdict": "yes",
+      "reason": "A log-frequency Bode-style gain plot spans 1 Hz to 1 MHz with decade ticks, labeled axes, and a clear low-pass rolloff after about 1 kHz."
+    }
+  },
+  {
+    "arm": "guidance",
+    "id": "q09-heatmap",
+    "status": "ready",
+    "errors": [],
+    "judge": {
+      "verdict": "yes",
+      "reason": "A heatmap of the plate temperature field is drawn with labelled axes and a title, and a colour legend with a Temperature (°C) scale runs from 0 to 80."
+    }
+  },
+  {
+    "arm": "guidance",
+    "id": "q10-stacked",
+    "status": "ready",
+    "errors": [],
+    "judge": {
+      "verdict": "yes",
+      "reason": "A stacked column chart shows monthly revenue for Jan–Dec split into Basic, Pro and Enterprise, with a legend, axis titles and a chart title, so it answers the question."
+    }
+  },
+  {
+    "arm": "guidance",
+    "id": "q11-rank",
+    "status": "ready",
+    "errors": [],
+    "judge": {
+      "verdict": "yes",
+      "reason": "A horizontal bar chart shows exactly ten machines ranked 1–10 in descending order of downtime hours, with value labels and axis title; only the watermark slightly overlaps the last bar."
+    }
+  },
+  {
+    "arm": "guidance",
+    "id": "q12-two-axes",
+    "status": "ready",
+    "errors": [],
+    "judge": {
+      "verdict": "yes",
+      "reason": "Temperature (°C) and relative humidity (%) are plotted as two color-matched lines over time, each on its own labeled y-axis (left and right), with a legend and a title."
+    }
+  },
+  {
+    "arm": "guidance",
+    "id": "q13-readout",
+    "status": "ready",
+    "errors": [],
+    "judge": {
+      "verdict": "partly",
+      "reason": "The chart shows power (kW) and current (A) as two series on separate dual Y axes, but no tooltip, cursor or readout is visible, so the 'read exact values on mouse hover' requirement can't be confirmed from this static image."
+    }
+  },
+  {
+    "arm": "guidance",
+    "id": "q14-big-data",
+    "status": "ready",
+    "errors": [],
+    "judge": {
+      "verdict": "yes",
+      "reason": "A line chart of 1,000,000 accelerometer samples is drawn with labeled axes and a title noting wheel-zoom and drag-pan, which fits the request for exploring the data interactively."
+    }
+  },
+  {
+    "arm": "guidance",
+    "id": "q15-band",
+    "status": "ready",
+    "errors": [],
+    "judge": {
+      "verdict": "yes",
+      "reason": "The chart shows a dashed forecast line with a shaded 90% CI band that widens into the future, an orange actuals line up to a 'Today' marker, and a legend, which matches the request."
+    }
+  },
+  {
+    "arm": "guidance",
+    "id": "q16-error-bars",
+    "status": "ready",
+    "errors": [],
+    "judge": {
+      "verdict": "yes",
+      "reason": "A bar chart of mean yield for batches B1–B6 has ±1 SD error bars and value labels, and the axes and title are clear. The labels slightly overlap some error-bar caps."
+    }
+  },
+  {
+    "arm": "guidance",
+    "id": "q17-annotations",
+    "status": "ready",
+    "errors": [],
+    "judge": {
+      "verdict": "yes",
+      "reason": "The pressure trend line has three dashed vertical markers labelled Filter change, Pump overhaul and Valve replaced, each with a 24h average effect, so the events and their impact are visible. The labels overlap the trace slightly, but they are still readable."
+    }
+  },
+  {
+    "arm": "guidance",
+    "id": "q18-labels",
+    "status": "ready",
+    "errors": [],
+    "judge": {
+      "verdict": "yes",
+      "reason": "The area/line chart plots cost through the day, with HH:mm labels on the x axis (00:00–21:00) and dollar-formatted labels on the y axis, both axes titled."
+    }
+  },
+  {
+    "arm": "guidance",
+    "id": "q19-box-plot",
+    "status": "ready",
+    "errors": [],
+    "judge": {
+      "verdict": "yes",
+      "reason": "A box plot with jittered points shows IQR boxes, medians, whiskers and outliers for all five lines, so the growing spread from Line 1 to Line 5 is easy to compare."
+    }
+  },
+  {
+    "arm": "guidance",
+    "id": "q20-polar",
+    "status": "ready",
+    "errors": [],
+    "judge": {
+      "verdict": "yes",
+      "reason": "A polar chart plots wind speed against compass direction, with the peak marked at SW (236°) by a dot and a dashed line, and the title states the strongest wind comes from 236° (SW)."
+    }
+  }
+]

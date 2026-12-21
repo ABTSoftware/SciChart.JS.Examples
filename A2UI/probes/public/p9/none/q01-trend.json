@@ -1,0 +1,15 @@
+{
+  "arm": "none",
+  "id": "q01-trend",
+  "exitCode": 0,
+  "wallMs": 21414,
+  "isError": false,
+  "numTurns": 1,
+  "durationMs": 19431,
+  "costUsdEstimate": 0.1704154,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "hasCode": true,
+  "resultChars": 2700
+}

@@ -1,0 +1,15 @@
+{
+  "arm": "guidance",
+  "id": "q05-part-to-whole",
+  "exitCode": 0,
+  "wallMs": 23101,
+  "isError": false,
+  "numTurns": 4,
+  "durationMs": 20844,
+  "costUsdEstimate": 0.2129624,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "hasCode": true,
+  "resultChars": 2456
+}
